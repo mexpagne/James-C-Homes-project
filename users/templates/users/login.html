@@ -1,0 +1,51 @@
+{% extends 'listings/base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="container card mx-auto w-50 pt-5">
+    <form method = "post" class="ml-9 align-content-center justify-content-center w-100">      
+      <h1 class="fw-bold text-primary mt-2 mb-1">Login&nbsp;<i class="fa fa-user-circle-o"></i></h1>
+        <div class="form-outline mb-4 col-lg-8 col-md-8 col-sm-8">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <!-- Submit button -->
+          <button style="width: fit-content;" type="submit" class="btn btn-primary btn-rounded btn-block mb-4 mt-3"><i class="fa fa-user-circle"></i>&nbsp;login</button>
+          <div class="text-center">
+            <strong>
+              <p>Don't have an account? It is super easy to get one</p>
+              <a style="width: fit-content;" class="btn btn-secondary btn-rounded" href="{% url 'register' %}"><i class="fa fa-user-plus"></i>&nbsp;&nbsp;Register</a>
+            </strong>
+          </div>
+
+          <!-- Register buttons -->
+          <div class="text-center overflow-hidden container">
+            <label>or sign up with:</label>
+               <div class="row gx-4">
+                   <div class="col-lg-3 col-md-6 col-sm-6 mb-3">
+                       <button type="button" class="btn btn-secondary btn-floating mx-1">
+                           <i class="fab fa-facebook-f"></i>
+                       </button>
+                   </div>
+                   <div class="col-lg-3 col-md-6 col-sm-6 mb-3">
+                       <button type="button" class="btn btn-secondary btn-floating mx-1">
+                           <i class="fab fa-google"></i>
+                       </button>
+                   </div>
+                   <div class="col-lg-3 col-md-6 col-sm-6 mb-3">
+                       <button type="button" class="btn btn-secondary btn-floating mx-1">
+                           <i class="fab fa-twitter"></i>
+                       </button>
+                   </div>
+                   <div class="col-lg-3 col-md-6 col-sm-6 mb-3">
+                       <button type="button" class="btn btn-secondary btn-floating mx-1">
+                           <i class="fab fa-github"></i>
+                       </button>
+                   </div>
+               </div>
+         </div>
+
+        </div>
+    </form>
+</div>
+
+{% endblock %}

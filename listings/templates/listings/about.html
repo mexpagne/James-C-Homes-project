@@ -1,0 +1,219 @@
+{% extends "listings/base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Header Start -->
+<div class="container-fluid header bg-white py-3 my-auto">
+    <div class="row g-0 align-items-center flex-column-reverse flex-md-row">
+        <div class="col-md-6 p-5 mt-lg-5">
+            <h1 class="display-5 animated fadeIn mb-4">About Us</h1> 
+                <nav aria-label="breadcrumb animated fadeIn">
+                <ol class="breadcrumb text-uppercase">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                    <li class="breadcrumb-item text-body active" aria-current="page">About</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="col-md-6 animated fadeIn">
+            <img class="img-fluid" src="{% static 'listings/img/JcHomes.jpg' %}" alt="">
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+<!-- Search Start -->
+<div class="container-fluid mb-5 wow fadeIn" data-wow-delay="0.1s" style="padding: 35px; background-color: #0000ac;">
+    <div class="container">
+        <div class="row g-4">
+            <form class="mx-auto" action="{% url 'search' %}" method="POST">
+                <div class="col-md-10">
+                    <div class="row g-2">
+                        {% csrf_token %}
+                        <div class="col-lg-6 col-md-4">
+                            <input type="text" class="form-control border-0 py-3" placeholder="Search with a single Keyword" name="searched">
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                            <select class="form-select border-0 py-3" name="searched">
+                                <option selected>Enugu</option>
+                                <option value="1">Abakpa Enugu</option>
+                                <option value="2">Emene Enugu</option>
+                                <option value="3">Edem Nike</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-2 col-md-4">
+                            <button type="submit" class="btn btn-primary border-0 py-3"><i class="fa fa-search text-white"></i>&nbsp;Search</button>
+                        </div>
+                    </div>
+                </div>                
+            </form>
+        </div>
+    </div>
+</div>
+<!-- Search End -->
+<!-- About Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                <div class="about-img position-relative overflow-hidden p-5 pe-0">
+                    <img class="img-fluid w-100" src="{% static 'listings/img/blend/BlendPhotos_3.png' %}">
+                </div>
+            </div>
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                <h2 class="mb-3">
+                    James C.Homes Real Estate Empire
+                </h2>
+                <p class="mb-4">
+                    In the world of real estate, where trust and credibility define success, James C., the founder of 
+                    James C. Homes, stands as a beacon of integrity, excellence, and transformation.
+                     His name, James, is derived from the Hebrew name Ya'aqov, meaning "supplanter" or "one who 
+                    follows through"—a perfect reflection of his mission to replace uncertainty with security and 
+                    confusion with clarity in the real estate mark .The “C” in his name represents Commitment, 
+                    Credibility, and Customer-Centricity—core values that shape his approach to real estate.
+                     He believes that every business executive, civil servant, and corporate professional deserves more 
+                    than just property; they deserve a secure, profitable, and seamless real estate experience.
+                </p>
+                <p><i class="fa fa-check me-3" style="color:#0000ac;"></i>Provision of Secure, Seamless, and Profitable Deals.</p>
+                <p><i class="fa fa-check me-3" style="color:#0000ac;"></i>Buyer-Protection via Expert Investment Guidance.</p>
+                <p><i class="fa fa-check me-3" style="color:#0000ac;"></i>Guaranteed stress-free Property Management.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About End -->
+<!-- Call to Action Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="rounded p-3" style="background-color:rgba(0, 0, 255, .08);">
+            <div class="bg-white rounded p-4" style="border: 1px dashed rgba(0, 142, 185, .3)">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                        <img class="img-fluid rounded w-100" src="{% static 'listings/img/boss.jpg' %}" alt="">
+                    </div>
+                    <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                        <div class="mb-4">
+                            <h1 class="mb-3">Contact With Our CEO</h1>
+                            <p>
+                               <span class="fw-bold text-secondary">Integrity – The Foundation of Trust:</span> 
+                                We ensure honesty, transparency, and 
+                                ethical dealings in every transaction. 
+                                By providing legally verified properties, 
+                                clear communication, and thorough site 
+                                inspections, we build customer confidence 
+                                and long-term trust.
+                            </p>
+                        </div>
+                        <a href="{% url 'contact' %}" class="btn btn-secondary py-3 px-4 me-2 mb-3"><i class="fa fa-phone-alt me-2"></i>Email</a>
+                        <a href="https://wa.me/2347062253415" class="btn btn-dark py-3 px-4 mb-3"><i class="fa fa-calendar-alt me-2"></i>Get Appoinment</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Call to Action End -->
+<!-- Team Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 700px;">
+            <h1 class="mb-3">Meet Our Realtors</h1>
+            <p>
+                <span class="fw-bold text-secondary">Personalized Real Estate Solutions</span>
+                We tailor our services to meet the 
+                specific needs of business owners, 
+                corporate professionals, and civil 
+                servants. 
+                By offering investment consultations 
+                and hassle-free property 
+                management, we stand out as a real 
+                estate brand that prioritizes 
+                customer success over sales.
+            </p>
+        </div>
+        <div class="row g-4">
+            {% if realtors %}
+            {% for realtor in realtors %}
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="team-item rounded overflow-hidden">
+                    <div class="position-relative">
+                        <div class="container mx-50">
+                            <img class="img-fluid w-100" src="{{ realtor.avatar.url }}" alt="">
+                        </div>
+                        <div class="position-absolute start-50 top-100 translate-middle d-flex align-items-center">
+                            <a class="btn btn-square mx-1" href="{{ realtor.facebook }}" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-square mx-1" href="{{ realtor.twitter }}" target="_blank"><i class="fab fa-twitter"></i></a>
+                            <a class="btn btn-square mx-1" href="{{ realtor.instagram }}" target="_blank"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="text-center p-4 mt-3">
+                        <h5 class="fw-bold mb-0">{{ realtor.full_name }}</h5>
+                        <small>JC-Homes Realtor</small></br><small>properties: {{ realtor.property_count }}</small>
+                        <hr>
+                        <a class="btn btn-secondary mx-1" href="{% url 'realtor_properties' realtor.id %}">View property listings <span class="">↗️</span></a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="team-item rounded overflow-hidden">
+                    <div class="position-relative">                        
+                        <small class="my-auto">No Verified Realtors Available Currently</small>
+                        <a class="btn btn-secondary mx-auto" href="{% url 'home' %}"><i class="fab fa-home"></i> Go back to Homepage</a>
+                       
+                    </div>                    
+                </div>
+            </div>
+            {% endif %}           
+        </div>
+    </div>
+</div>
+<!-- Team End -->
+<section class="mb-10">
+    <div class="container">
+    <div class="row gx-0 align-items-center">
+
+        <div class="col-lg-6 mb-5 mb-lg-0">
+            <div style="background: hsla(0, 0%, 100%, 0.55); backdrop-filter: blur(30px); z-index: 1;"
+                class="card rounded-7 me-lg-n5">
+                <div class="card-body p-lg-5">
+                    <h2 class="fw-bold">
+                        <span class="text-secondary">UNLOCKING THE UNSPOKEN TRUTH</span>
+                    </h2>
+                    <p class="fw-bold">
+                        <em>
+                            “Real estate is more than just buying a land, it’s 
+                            about securing a legacy before life decides one for 
+                            you.”
+                        </em>
+                    </p>
+
+                    <p class="text-muted mb-4">
+                        James C. Homes recognizes that property 
+                        investment is a battle between control and 
+                        uncertainty, especially for business owners, 
+                        civil servants, and corporate professionals.                         
+                    </p>
+                    <p class="text-muted">
+                        The real fear isn’t just losing money, it’s 
+                        missing the chance to build generational 
+                        wealth and financial security. 
+                        That’s why James C. Homes goes beyond 
+                        selling landed properties we turn hard-earned 
+                        money into lasting assets, transforming 
+                        uncertainty into control.
+                         With James C. Homes, you’re not just buying 
+                        lands you’re securing your future.                        
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-5 mb-lg-0">
+            <img src="{% static "listings/img/BlendPhotos_8.png" %}" class="w-100" alt="Author image" style="border-radius: 53% 47% 52% 48% / 36% 41% 59% 64%;"/>
+        </div>
+
+    </div>
+    </div>
+</section>
+{% endblock content %}

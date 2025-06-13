@@ -1,0 +1,40 @@
+{% extends 'listings/base.html' %}
+{% load static %}
+{% block content %}
+<!-- Header Start ngrok http http://localhost:8080 -->
+<div class="container-fluid header bg-white p-5 my-auto">
+    <div class="row g-0 align-items-center flex-column-reverse flex-md-row">
+        <div class="col-md-6 p-5 mt-lg-5">
+            <h1 class="display-5 animated fadeIn mb-4">List Your Property</h1> 
+                <nav aria-label="breadcrumb animated fadeIn">
+                <ol class="breadcrumb text-uppercase">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                    <li class="breadcrumb-item text-body active" aria-current="page">Advertise Your Property with Us</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="col-md-6 animated fadeIn">
+            <img class="img-fluid" src="{% static 'listings/img/JcHomes.jpg' %}" alt="">
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+<div class="container py-5 row">
+    
+    <div class="card col-lg-8 shadow-sm rounded p-3 bg-white mb-4 h-100 mx-auto">
+        <div class="card-title">
+            <h2>Add Your Property to to be Listed</h2>
+        </div>        
+        <form method="post" enctype="multipart/form-data" class="card-body">
+            {% csrf_token %}
+            {{ form.media }}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+</div>
+
+<script src="{% static 'ckeditor/ckeditor-init.js' %}"></script>
+<script src="{% static 'ckeditor/ckeditor/ckeditor.js' %}"></script>
+{% endblock content %}

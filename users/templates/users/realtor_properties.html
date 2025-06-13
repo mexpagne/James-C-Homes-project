@@ -1,0 +1,55 @@
+{% extends 'listings/base.html' %}
+{% load static %}
+{% block content %}
+<div class="container row g-4 my-auto">
+    <div class="col-lg-10 col-md-12 mx-auto wow fadeInUp" data-wow-delay="0.3s">
+        <div class="team-item rounded overflow-hidden">
+            <div class="position-relative">
+                <div class="container mx-50 w-50 py-3">
+                    <img class="img-fluid w-100" src="{{ realtor.avatar.url }}" alt="">
+                </div>
+                <div class="position-absolute start-50 top-100 translate-middle d-flex align-items-center">
+                    <a class="btn btn-square mx-1" href="{{ realtor.facebook }}" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-square mx-1" href="{{ realtor.twitter }}" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-square mx-1" href="{{ realtor.instagram }}" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="text-center p-4 mt-3">
+                <h5 class="fw-bold mb-0">{{ realtor.full_name }}</h5>
+                <small>Jc-Homes Realtor</small>
+                <hr>
+                <h3>All Properties by {{ realtor.full_name }}</h3>
+                <div class="row g-4">
+                    {% if properties %}
+                    {% for property in properties %}
+                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                        <div class="property-item rounded overflow-hidden">
+                            <div class="position-relative overflow-hidden">
+                                <a href="{% url 'property_detail' property.id %}"><img class="img-fluid w-100 p-3" style="height:45vh;" src="{{ property.main_photo.url }}" alt=""></a>
+                                <div class="bg-secondary rounded text-white position-absolute start-0 top-0 m-4 py-1 px-3">{{ property.status }}</div>
+                                <div class="bg-white rounded-top text-secondary position-absolute start-0 bottom-0 mx-4 pt-1 px-3">{{ property.category }}</div>
+                            </div>
+                            <div class="p-4 pb-0">
+                                <h5 class="text-secondary mb-3">NGN{{ property.asking_price }}</h5>
+                                <a class="d-block h5 mb-2" href="{% url 'property_detail' property.id %}">{{ property.title }}</a>
+                                <p><i class="fa fa-map-marker-alt text-secondary me-2"></i>{{ property.location }}</p>
+                            </div>
+                            <div class="d-flex border-top">
+                                <small class="flex-fill text-center border-end py-2"><i class="fa fa-ruler-combined text-secondary me-2"></i>{{ property.size }}</small>
+                                <small class="flex-fill text-center border-end py-2"><i class="fa fa-bed text-secondary me-2"></i>{{ property.bedrooms }} Bed</small>
+                                <small class="flex-fill text-center py-2"><i class="fa fa-bath text-secondary me-2"></i>{{ property.bathrooms }} Bath</small>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <label>⚠️⚠️⚠️</label>
+                    <strong>This Realtor Has No Published Property Listings Yet ❌</strong>
+                    {% endif %}
+                </div>               
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

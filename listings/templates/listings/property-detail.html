@@ -1,0 +1,179 @@
+{% extends "listings/base.html" %}
+{% load static %}
+{% block content %}
+<style>
+    .comment, .reply, .to-reply {
+        border-left: 2px solid #ddd;
+        padding-left: 15px;
+        margin-left: 15px;
+        margin-bottom: 10px;
+    }
+
+    /* Reply to Reply */
+    .to-reply {
+        border-left: 2px solid #bbb;
+        padding-left: 20px;
+    }
+
+</style>
+<!-- Header Start -->
+<div class="container-fluid header bg-white p-0">
+    <div class="row g-0 align-items-center flex-column-reverse flex-md-row">
+        <div class="col-md-6 p-5 mt-lg-5">
+            <h1 class="display-5 animated fadeIn mb-4">Property Detail</h1> 
+                <nav aria-label="breadcrumb animated fadeIn">
+                <ol class="breadcrumb text-uppercase">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                    <li class="breadcrumb-item text-body active" aria-current="page">Property Detail</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="col-md-6 animated fadeIn">
+            <img class="img-fluid" src="{% static 'listings/img/BlendPhotos_11.png' %}" alt="">
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+<!-- Search Start -->
+<div class="container-fluid mb-5 wow fadeIn" data-wow-delay="0.1s" style="padding: 35px; background-color: #0000ac;">
+    <div class="container">
+        <div class="row g-4">
+            <form class="mx-auto" action="{% url 'search' %}" method="POST">
+                <div class="col-md-10">
+                    <div class="row g-2">
+                        {% csrf_token %}
+                        <div class="col-lg-6 col-md-4">
+                            <input type="text" class="form-control border-0 py-3" placeholder="Search Keyword" name="searched">
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                            <select class="form-select border-0 py-3" name="searched">
+                                <option selected>Enugu</option>
+                                <option value="1">Abakpa Enugu</option>
+                                <option value="2">Emene Enugu</option>
+                                <option value="3">Edem Nike</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-2 col-md-4">
+                            <button type="submit" class="btn btn-primary border-0 py-3"><i class="fa fa-search text-white"></i>&nbsp;Search</button>
+                        </div>
+                    </div>
+                </div>                
+            </form>
+        </div>
+    </div>
+</div>
+<!-- Search End -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-0 gx-5 align-items-center">
+            <div class="col-lg-8 col-md-6 mx-auto wow fadeInUp" data-wow-delay="0.3s">
+                <div class="property-item rounded overflow-hidden">
+                    <div class="position-relative overflow-hidden">
+                        <a href=""><img class="img-fluid w-100 p-3" style="height:50vh;" src="{{ property.main_photo.url }}" alt=""></a>
+                        <div class="bg-secondary rounded text-white position-absolute start-0 top-0 m-4 py-1 px-3">{{ property.status }}</div>
+                        <div class="bg-white rounded-top text-secondary position-absolute start-0 bottom-0 mx-4 pt-1 px-3">{{ property.category }}</div>
+                    </div>
+                    <div class="p-4 pb-0">
+                        <h5 class="text-secondary mb-3">${{ property.asking_price }}</h5>
+                        <a class="d-block h5 mb-2" href="">{{ property.title }}</a>
+                        <p><i class="fa fa-map-marker-alt text-secondary me-2"></i>{{ property.location }}</p>
+                        <p><i class="fa fa-user text-secondary me-2"></i>{{ property.ownership }}</p>
+                    </div>
+                    <div class="d-flex border-top">
+                        <small class="flex-fill text-center border-end py-2"><i class="fa fa-ruler-combined text-secondary me-2"></i>{{ property.size }}</small>
+                        <small class="flex-fill text-center border-end py-2"><i class="fa fa-bed text-secondary me-2"></i>{{ property.bedrooms }} Bed</small>
+                        <small class="flex-fill text-center py-2"><i class="fa fa-bath text-secondary me-2"></i>{{ property.bathrooms }} Bath</small>
+                    </div>
+                    <hr>
+                    <article class="p-3">{{ property.description|safe }}</article>
+                </div>
+                <hr>
+                <div class="social-share">
+                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank">
+                        <i class="fab fa-facebook"></i> Share
+                    </a>&nbsp;<strong>|</strong>&nbsp;
+                    <a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}&text={{ property.title }}&Hashtags=RealEstate,JCHomes" target="_blank">
+                        <i class="fab fa-twitter"></i> Tweet
+                    </a>
+                </div>
+                
+                <hr>
+                <div class="row g-4">
+                    <strong>Contact the Realtor Now and Secure this Property Deal!</strong>
+                    <div class="col-lg-8 col-md-12 wow fadeInUp mx-auto" data-wow-delay="0.3s">
+                        <div class="team-item rounded overflow-hidden">
+                            <div class="position-relative">
+                                <div class="container mx-50">
+                                    <img class="img-fluid w-100" src="{{ property.realtor.avatar.url }}" alt="">
+                                </div>
+                                <div class="position-absolute start-50 top-100 translate-middle d-flex align-items-center">
+                                    <a class="btn btn-square mx-1" href="{{ property.realtor.facebook }}" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                                    <a class="btn btn-square mx-1" href="{{ property.realtor.twitter }}" target="_blank"><i class="fab fa-twitter"></i></a>
+                                    <a class="btn btn-square mx-1" href="{{ property.realtor.instagram }}" target="_blank"><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                            <div class="text-center p-4 mt-3">
+                                <h5 class="fw-bold mb-0">{{ property.realtor.full_name }}</h5>
+                                <small>JC-Homes Realtor</small></br><small>properties: {{ property.realtor.count_properties }}</small>
+                                <hr>
+                                <a class="btn btn-secondary mx-1" href="{% url 'realtor_properties' property.realtor.id %}">View other properties by {{ property.realtor.full_name }} <span class="">↗️</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8 col-md-6 mx-auto wow py-3">
+                <a href="#" class="btn btn-warning mb-2">Comment Section</a>
+                <!-- Comment Form -->
+                <form action="{% url 'add_comment' property_id=property.id %}" method="post">
+                    {% csrf_token %}
+                    {{ form.media }}
+                    <textarea name="content" rows="2" class="form-control" placeholder="Have an idea? Leave a comment💬..."></textarea>
+                    <button type="submit" class="btn btn-primary btn-rounded mt-1">Post Comment</button>
+                </form>
+                <!-- Comments Section -->
+                <div class="comments-section mt-2">
+                    {% for comment in property.comments.all %}
+                        <div class="comment">
+                            <p><strong><i class="fa fa-user-circle"></i>&nbsp;{{ comment.user.username }}:</strong> {{ comment.content|safe }}</p>
+                            <div class="replies mt-1">
+                                {% for reply in comment.replies.all %}
+                                    <div class="reply">
+                                        <p><strong><i class="fa fa-user-circle"></i>&nbsp;{{ reply.user.username }}:</strong> {{ reply.reply|safe }}</p>
+                                        <!-- ToReplies -->
+                                        <div class="to-replies mt-1">
+                                            {% for to_reply in reply.replies.all %}
+                                                <div class="to-reply">
+                                                    <p><strong><i class="fa fa-user-circle"></i>&nbsp;{{ to_reply.user.username }}:</strong> {{ to_reply.reply_content|safe }}</p>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                        <!-- Reply Form -->
+                                        <form action="{% url 'add_to_reply' reply_id=reply.id %}" method="post">
+                                            {% csrf_token %}
+                                            {{ form.media }}
+                                            <textarea name="reply_content" rows="1" class="form-control" placeholder="Add to this comment thread 🧵..."></textarea>
+                                            <button type="submit" class="btn btn-secondary btn-rounded mt-2">Reply</button>
+                                        </form>
+                                    </div>
+                                {% endfor %}
+                                <!-- Reply Form -->
+                                <form action="{% url 'add_reply' comment_id=comment.id %}" method="post">
+                                    {% csrf_token %}
+                                    {{ form.media }}
+                                    <textarea name="reply" rows="1" class="form-control" placeholder="Reply to this comment..."></textarea>
+                                    <button type="submit" class="btn btn-secondary btn-rounded mt-2">Post Reply</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'ckeditor/ckeditor-init.js' %}"></script>
+<script src="{% static 'ckeditor/ckeditor/ckeditor.js' %}"></script>
+{% endblock content %}

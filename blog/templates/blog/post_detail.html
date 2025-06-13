@@ -1,0 +1,182 @@
+{% extends 'listings/base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    .comment, .reply, .to-reply {
+        border-left: 2px solid #ddd;
+        padding-left: 15px;
+        margin-left: 15px;
+        margin-bottom: 10px;
+    }
+
+    /* Reply to Reply */
+    .to-reply {
+        border-left: 2px solid #bbb;
+        padding-left: 20px;
+    }
+
+</style>
+<!-- Header Start -->
+<div class="container-fluid header bg-white p-0">
+    <div class="row g-0 align-items-center flex-column-reverse flex-md-row">
+        <div class="col-md-6 p-5 mt-lg-5">
+            <h1 class="display-5 animated fadeIn mb-4">Blog Post Detail</h1> 
+                <nav aria-label="breadcrumb animated fadeIn">
+                <ol class="breadcrumb text-uppercase">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                    <li class="breadcrumb-item text-body active" aria-current="page">Article in Detail</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="col-md-6 animated fadeIn">
+            <img class="img-fluid" src="{% static 'listings/img/BlendPhotos_8.png' %}" alt="">
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+<!-- Search Start -->
+<div class="container-fluid mb-5 wow fadeIn" data-wow-delay="0.1s" style="padding: 35px; background-color: #0000ac;">
+    <div class="container">
+        <div class="row g-4">
+            <form class="mx-auto" action="{% url 'post_search' %}" method="POST">
+                <div class="col-md-10">
+                    <div class="row g-2">
+                        {% csrf_token %}
+                        <div class="col-lg-9 col-md-4 col-sm-6 me-5">
+                            <input type="text" class="form-control border-0 py-3" placeholder="Search with a single Keyword" name="keyword">
+                        </div>
+                        
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <button type="submit" class="btn btn-primary border-0 py-3"><i class="fa fa-search text-white"></i>&nbsp;Search</button>
+                        </div>
+                    </div>
+                </div>                
+            </form>
+        </div>
+    </div>
+</div>
+<!-- Search End -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-0 gx-5 align-items-center">
+            <div class="col-lg-8 col-md-6 mx-auto wow fadeInUp" data-wow-delay="0.3s">
+                <div class="property-item rounded overflow-hidden">
+                    <div class="position-relative overflow-hidden text-center">
+                        <h2 class="text-secondary mx-2 mt-2 mb-2 py-2">{{ post.title }}</h2>
+                        <div class="container card-image" style="width: 70vw;">
+                            <img class="img-fluid w-100 mx-auto" style="height:50vh;" src="{{ post.image.url }}" alt="">
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 d-flex align-items-center mt-2 mb-2">
+                        <img src="{{ post.author_avatar.url }}" alt="Author Avatar" class="rounded-circle me-3" width="45" height="45">
+                        <div>
+                            <h6 class="mb-0">{{ post.author }}</h6>
+                            <small class="text-muted">
+                                {{ post.get_read_time }} min read &nbsp;|&nbsp;
+                                <i class="fa fa-clock"></i> {{ post.posted_on|date:"M d, Y" }}
+                            </small>
+                        </div>
+                    </div>
+                    <div class="d-flex border-top">
+                        <small class="flex-fill text-center border-end py-2"><i class="fa fa-heart text-secondary me-2"></i>{{ post.total_likes }}</small>
+                        <small class="flex-fill text-center border-end py-2"><i class="fa fa-eye text-secondary me-2"></i>{{ post.views }} views</small>
+                        <small class="flex-fill text-center py-2">                           
+                            {% if user.is_authenticated %}
+                                <button id="like-btn" data-post-id="{{ post.id }}">
+                                    {% if user in post.likes.all %}
+                                        Unlike
+                                    {% else %}
+                                        <i class="fa fa-thumbs-up me-2"></i>Like
+                                    {% endif %}
+                                </button>
+                            {% endif %}
+                        </small>
+                    </div>
+                    <hr>
+                    <article class="p-3">{{ post.article|safe }}</article>
+                </div>
+                <hr>
+                <div class="social-share">
+                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank">
+                        <i class="fab fa-facebook"></i> Share
+                    </a>&nbsp;<strong>|</strong>&nbsp;
+                    <a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}&text={{ post.title }}&Hashtags=RealEstate,JCHomes" target="_blank">
+                        <i class="fab fa-twitter"></i> Tweet
+                    </a>                    
+                </div>
+                
+                <hr>
+                
+            </div>
+            <div class="col-lg-8 col-md-6 mx-auto wow py-3">
+                <a href="#" class="btn btn-warning mb-2">Comment Section</a>
+                <!-- Comment Form -->
+                <form action="{% url 'add_comment' post_id=post.id %}" method="post">
+                    {% csrf_token %}
+                    {{ form.media }}
+                    <textarea name="content" rows="2" class="form-control" placeholder="Have an idea? Leave a comment💬..."></textarea>
+                    <button type="submit" class="btn btn-primary btn-rounded mt-1">Post Comment</button>
+                </form>
+                <!-- Comments Section -->
+                <div class="comments-section mt-2">
+                    {% for comment in property.comments.all %}
+                        <div class="comment">
+                            <p><strong><i class="fa fa-user-circle"></i>&nbsp;{{ comment.user.username }}:</strong> {{ comment.content|safe }}</p>
+                            <div class="replies mt-1">
+                                {% for reply in comment.replies.all %}
+                                    <div class="reply">
+                                        <p><strong><i class="fa fa-user-circle"></i>&nbsp;{{ reply.user.username }}:</strong> {{ reply.reply|safe }}</p>
+                                        <!-- ToReplies -->
+                                        <div class="to-replies mt-1">
+                                            {% for to_reply in reply.replies.all %}
+                                                <div class="to-reply">
+                                                    <p><strong><i class="fa fa-user-circle"></i>&nbsp;{{ to_reply.user.username }}:</strong> {{ to_reply.reply_content|safe }}</p>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                        <!-- Reply Form -->
+                                        <form action="{% url 'add_to_reply' reply_id=reply.id %}" method="post">
+                                            {% csrf_token %}
+                                            {{ form.media }}
+                                            <textarea name="reply_content" rows="1" class="form-control" placeholder="Add to this comment thread 🧵..."></textarea>
+                                            <button type="submit" class="btn btn-secondary btn-rounded mt-2">Reply</button>
+                                        </form>
+                                    </div>
+                                {% endfor %}
+                                <!-- Reply Form -->
+                                <form action="{% url 'add_reply' comment_id=comment.id %}" method="post">
+                                    {% csrf_token %}
+                                    {{ form.media }}
+                                    <textarea name="reply" rows="1" class="form-control" placeholder="Reply to this comment..."></textarea>
+                                    <button type="submit" class="btn btn-secondary btn-rounded mt-2">Post Reply</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<p>{{ post.views }} views</p>
+
+<script>
+    document.getElementById('like-btn')?.addEventListener('click', function() {
+        const postId = this.getAttribute('data-post-id');
+        fetch(`/like-post/${postId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}',
+                'Content-Type': 'application/json',
+            },
+            credentials: 'same-origin',
+        }).then(response => response.json())
+        .then(data => {
+            document.getElementById('like-count').innerText = data.likes_count + ' likes';
+            this.innerText = data.liked ? 'Unlike' : 'Like';
+        });
+    });
+</script>
+    
+{% endblock content %}

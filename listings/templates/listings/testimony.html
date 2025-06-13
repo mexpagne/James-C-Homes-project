@@ -1,0 +1,65 @@
+{% extends 'listings/base.html' %}
+{% load crispy_forms_tags %}
+{% load static %}
+{% block content %}
+<!-- Header Start -->
+<div class="container-fluid header bg-white p-5 my-auto">
+    <div class="row g-0 align-items-center flex-column-reverse flex-md-row">
+        <div class="col-md-6 p-5 mt-lg-5">
+            <h1 class="display-5 animated fadeIn mb-4">Write Some Kind Words About James C. Homes</h1> 
+                <nav aria-label="breadcrumb animated fadeIn">
+                <ol class="breadcrumb text-uppercase">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                    <li class="breadcrumb-item text-body active" aria-current="page">Testimonial</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="col-md-6 animated fadeIn">
+            <img class="img-fluid" src="{% static 'listings/img/BlendPhotos_7.png' %}" alt="">
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+<div class="container card w-50 mx-auto pt-5">
+    <form id="registrationForm" method = "POST" class="mx-auto w-100" enctype="multipart/form-data">
+      <h3 class="fw-bold text-secondary mt-2 mb-2 mx-auto">Share a Review About Us&nbsp;&nbsp;<i class="fa fa-book"></i></h3>
+        <div class="form-outline mb-4 col-lg-8 col-md-8 col-sm-8">
+            {% csrf_token %}
+            {{ testimony_form.media }}
+            {{ testimony_form|crispy }}
+            <!-- Submit button -->
+          <button style="width: fit-content;" type="submit" class="btn btn-secondary btn-rounded btn-block mb-4 mt-3"><i class="fa fa-user-circle"></i>&nbsp;Submit</button>
+          <!-- Register buttons -->
+          <div class="text-center overflow-hidden container">
+             <label>or copy your post from:</label>
+                <div class="row gx-4">
+                    <div class="col-lg-3 col-md-6 col-sm-6 mb-3">
+                        <button type="button" class="btn btn-secondary btn-floating mx-1">
+                            <i class="fab fa-facebook-f"></i>
+                        </button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6 mb-3">
+                        <button type="button" class="btn btn-secondary btn-floating mx-1">
+                            <i class="fab fa-google"></i>
+                        </button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6 mb-3">
+                        <button type="button" class="btn btn-secondary btn-floating mx-1">
+                            <i class="fab fa-twitter"></i>
+                        </button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6 mb-3">
+                        <button type="button" class="btn btn-secondary btn-floating mx-1">
+                            <i class="fab fa-github"></i>
+                        </button>
+                    </div>
+                </div>
+          </div>
+
+        </div>
+    </form>
+</div>
+<script src="{% static 'ckeditor/ckeditor-init.js' %}"></script>
+<script src="{% static 'ckeditor/ckeditor/ckeditor.js' %}"></script>
+{% endblock content %}

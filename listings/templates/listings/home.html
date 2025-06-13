@@ -1,0 +1,479 @@
+{% extends "listings/base.html" %}
+{% load static %}
+{% block content %}
+<style>
+    .holder {
+        background: #5459d7;        
+        overflow: hidden;
+    }
+
+    .news {
+        animation: slide 10s linear infinite;
+    }
+
+    @keyframes slide {
+        0% {
+            transform: translatex(0%)
+        }
+        100% {
+            transform: translatex(100%)
+        }
+    }
+</style>
+<!-- Header Start -->
+<div class="container-fluid header bg-white p-0">
+    <div class="row g-0 align-items-center flex-column-reverse flex-md-row">
+        <div class="col-md-6 p-5 mt-lg-5">
+            <h1 class="display-5 animated fadeIn mb-4">Find A <span style="color:#0000ac;">Perfect Home</span> To Live With Your Family</h1>
+            <p class="animated fadeIn mb-4 pb-2">Vero elitr justo clita lorem. Ipsum dolor at sed stet
+                sit diam no. Kasd rebum ipsum et diam justo clita et kasd rebum sea elitr.</p>
+            <a href="" style="background-color:#0000ac;" class="btn btn-primary text-white py-3 px-5 me-3 animated fadeIn">Get Started</a>
+        </div>
+        <div class="col-md-6 animated fadeIn">
+            <div class="owl-carousel header-carousel">
+                <div class="owl-carousel-item">
+                    <img class="img-fluid" src="{% static 'listings/img/blend/BlendPhotos_1.png' %}" alt="">
+                </div>
+                <div class="owl-carousel-item">
+                    <img class="img-fluid" src="{% static 'listings/img/blend/BlendPhotos_2.png' %}" alt="">
+                </div>
+                <div class="owl-carousel-item">
+                    <img class="img-fluid" src="{% static 'listings/img/blend/BlendPhotos_9.png' %}" alt="">
+                </div>
+                <div class="owl-carousel-item">
+                    <img class="img-fluid" src="{% static 'listings/img/blend/BlendPhotos_5.png' %}" alt="">
+                </div>
+                <div class="owl-carousel-item">
+                    <img class="img-fluid h-100" src="{% static 'listings/img/BlendPhotos_6.png' %}" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+<!-- Search Start -->
+<div class="container-fluid mb-5 wow fadeIn" data-wow-delay="0.1s" style="padding: 35px; background-color: #0000ac;">
+    <div class="container">
+        <div class="row g-4">
+            <form class="mx-auto" action="{% url 'search' %}" method="POST">
+                <div class="col-md-10">
+                    <div class="row g-2">
+                        {% csrf_token %}
+                        <div class="col-lg-6 col-md-4">
+                            <input type="text" class="form-control border-0 py-3" placeholder="Search Keyword" name="searched">
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                            <select class="form-select border-0 py-3" name="searched">
+                                <option selected>Enugu</option>
+                                <option value="1">Abakpa Enugu</option>
+                                <option value="2">Emene Enugu</option>
+                                <option value="3">Edem Nike</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-2 col-md-4">
+                            <button type="submit" class="btn btn-primary border-0 py-3"><i class="fa fa-search text-white"></i>&nbsp;Search</button>
+                        </div>
+                    </div>
+                </div>                
+            </form>
+        </div>
+    </div>
+</div>
+<!-- Search End -->
+<!-- Category Start -->
+<div id="category" class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h1 class="mb-3">Property Types</h1>
+            <p>
+                <span class="text-secondary">James C.Homes </span> is your Gateway into a future where business owners, professionals, and organizations 
+                confidently secure their legacy through smart real estate investments without 
+                hesitation, uncertainty, or regret.
+            </p>
+        </div>
+        <div class="row g-4">
+            {% for obj in property_types %}            
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.3s">
+                <a class="cat-item d-block text-center rounded p-3" style="background-color: rgba(0,0,255,0.08)" href="{% url 'property_by_type' obj.name %}">
+                    <div class="rounded p-4">
+                        <div class="icon mb-3">
+                            <img class="img-fluid" src="{{ obj.icon.url }}" alt="Icon">
+                        </div>
+                        <h6>{{ obj.name }}</h6>
+                        <span style="color:#0000ac;">{{ obj.property_count }} Properties</span>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>        
+    </div>
+</div>
+<!-- Category End -->
+
+<!-- About Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                <div class="about-img position-relative overflow-hidden p-5 pe-0">
+                    <img class="img-fluid w-100" src="{% static 'listings/img/blend/BlendPhotos_5.png' %}">
+                </div>
+            </div>
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                <h2 class="mb-3">
+                    James C.Homes Real Estate Empire
+                </h2>
+                <p class="mb-4">
+                    In the world of real estate, where trust and credibility define success, James C., the founder of 
+                    James C. Homes, stands as a beacon of integrity, excellence, and transformation.
+                     His name, James, is derived from the Hebrew name Ya'aqov, meaning "supplanter" or "one who 
+                    follows through"—a perfect reflection of his mission to replace uncertainty with security and 
+                    confusion with clarity in the real estate mark .The “C” in his name represents Commitment, 
+                    Credibility, and Customer-Centricity—core values that shape his approach to real estate.
+                     He believes that every business executive, civil servant, and corporate professional deserves more 
+                    than just property; they deserve a secure, profitable, and seamless real estate experience.
+                </p>
+                <p><i class="fa fa-check me-3" style="color:#0000ac;"></i>Provision of Secure, Seamless, and Profitable Deals.</p>
+                <p><i class="fa fa-check me-3" style="color:#0000ac;"></i>Buyer-Protection via Expert Investment Guidance.</p>
+                <p><i class="fa fa-check me-3" style="color:#0000ac;"></i>Guaranteed stress-free Property Management.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About End -->
+<!-- Property List Start -->
+<div id="property-list" class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-0 gx-5 align-items-end">
+            <div class="col-lg-6">
+                <div class="text-start mx-auto mb-5 wow slideInLeft" data-wow-delay="0.1s">
+                    <h1 class="mb-3">Property Listing</h1>
+                    <p>
+                        <span class="text-secondary">Excellence – Raising the Standard</span>
+                        We commit to continuous improvement, 
+                        leveraging digital tools, proactive 
+                        customer support, and market insights to 
+                        ensure our clients make informed, 
+                        profitable investments while enjoying a 
+                        seamless, high-quality experience.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-6 text-start text-lg-end wow slideInRight" data-wow-delay="0.1s">
+                <ul class="nav nav-pills d-inline-flex justify-content-end mb-5">
+                    <li class="nav-item me-2">
+                        <a class="btn btn-outline-secondary active" data-bs-toggle="pill" href="#tab-1">Featured</a>
+                    </li>
+                    <li class="nav-item me-2">
+                        <a class="btn btn-outline-secondary" data-bs-toggle="pill" href="#tab-2">For Sale</a>
+                    </li>
+                    <li class="nav-item me-0">
+                        <a class="btn btn-outline-secondary" data-bs-toggle="pill" href="#tab-3">For Rent</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="holder">
+                <div class="news mt-2">
+                    <p class="text-white">Do You Have A Property for Sale? Click <a href="{% url 'advert' %}"><i class="fa fa-toggle-on me-1"></i>here</a> to submit an Advert for it👍 Our Realtors will Review and Publish it promptly.</p>
+                </div>
+            </div>
+        </div>
+        <div class="tab-content">
+            <div id="tab-1" class="tab-pane fade show p-0 active">
+                <div class="row g-4">
+                    {% if featured %}
+                        {% for property in featured %}
+                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                            <div class="property-item rounded overflow-hidden">
+                                <div class="position-relative overflow-hidden">
+                                    <a href="{% url 'property_detail' property.id %}"><img class="img-fluid w-100 p-3" style="height:45vh;" src="{{ property.main_photo.url }}" alt=""></a>
+                                    <div class="bg-secondary rounded text-white position-absolute start-0 top-0 m-4 py-1 px-3">{{ property.status }}</div>
+                                    <div class="bg-white rounded-top text-secondary position-absolute start-0 bottom-0 mx-4 pt-1 px-3">{{ property.category }}</div>
+                                </div>
+                                <div class="p-4 pb-0">
+                                    <h5 class="text-secondary mb-3">${{ property.asking_price }}</h5>
+                                    <a class="d-block h5 mb-2" href="{% url 'property_detail' property.id %}">{{ property.title }}</a>
+                                    <p><i class="fa fa-map-marker-alt text-secondary me-2"></i>{{ property.location }}</p>
+                                </div>
+                                <div class="d-flex border-top">
+                                    <small class="flex-fill text-center border-end py-2"><i class="fa fa-ruler-combined text-secondary me-2"></i>{{ property.size }}</small>
+                                    <small class="flex-fill text-center border-end py-2"><i class="fa fa-bed text-secondary me-2"></i>{{ property.bedrooms }} Bed</small>
+                                    <small class="flex-fill text-center py-2"><i class="fa fa-bath text-secondary me-2"></i>{{ property.bathrooms }} Bath</small>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p>No properties found in this category.</p>
+                    {% endif %}
+                    
+                    <div class="col-12 text-center mx-auto wow fadeInUp" data-wow-delay="0.3s">
+                        <div class="pagination">
+                            {% if featured.has_previous %}
+                                <a class="btn btn-secondary mx-1" href="?featured_page=1#property-list">First</a>
+                                <a class="btn btn-secondary mx-1"  href="?featured_page={{ featured.previous_page_number }}#property-list">Previous</a>
+                            {% endif %}
+                        
+                            {% for num in featured.paginator.page_range %}
+                                {% if featured.number == num %}
+                                    <strong>{{ num }}</strong>
+                                {% else %}
+                                    <a class="btn btn-rounded mx-1"  href="?featured_page={{ num }}#property-list">{{ num }}</a>
+                                {% endif %}
+                            {% endfor %}
+                        
+                            {% if featured.has_next %}
+                                <a class="btn btn-secondary mx-1"  href="?featured_page={{ featured.next_page_number }}#property-list">Next</a>
+                                <a class="btn btn-secondary mx-1"  href="?featured_page={{ featured.paginator.num_pages }}#property-list">Last</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="tab-2" class="tab-pane fade show p-0">
+                <div class="row g-4">
+                    {% if for_sale %}
+                        {% for property in for_sale %}
+                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                            <div class="property-item rounded overflow-hidden">
+                                <div class="position-relative overflow-hidden">
+                                    <a href="{% url 'property_detail' property.id %}"><img class="img-fluid w-100 p-3" style="height:45vh;" src="{{ property.main_photo.url }}" alt=""></a>
+                                    <div class="bg-secondary rounded text-white position-absolute start-0 top-0 m-4 py-1 px-3">{{ property.status }}</div>
+                                    <div class="bg-white rounded-top text-secondary position-absolute start-0 bottom-0 mx-4 pt-1 px-3">{{ property.category }}</div>
+                                </div>
+                                <div class="p-4 pb-0">
+                                    <h5 class="text-secondary mb-3">${{ property.asking_price }}</h5>
+                                    <a class="d-block h5 mb-2" href="{% url 'property_detail' property.id %}">{{ property.title }}</a>
+                                    <p><i class="fa fa-map-marker-alt text-secondary me-2"></i>{{ property.location }}</p>
+                                </div>
+                                <div class="d-flex border-top">
+                                    <small class="flex-fill text-center border-end py-2"><i class="fa fa-ruler-combined text-secondary me-2"></i>{{ property.size }}</small>
+                                    <small class="flex-fill text-center border-end py-2"><i class="fa fa-bed text-secondary me-2"></i>{{ property.bedrooms }} Bed</small>
+                                    <small class="flex-fill text-center py-2"><i class="fa fa-bath text-secondary me-2"></i>{{ property.bathrooms }} Bath</small>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p>No properties found in this category.</p>
+                    {% endif %}
+                    
+                    <div class="col-12 text-center">
+                        <div class="pagination">
+                            {% if for_sale.has_previous %}
+                                <a class="btn btn-secondary mx-1" href="?sale_page=1#property-list">First</a>
+                                <a class="btn btn-secondary mx-1"  href="?sale_page={{ for_sale.previous_page_number }}#property-list">Previous</a>
+                            {% endif %}
+                        
+                            {% for num in for_sale.paginator.page_range %}
+                                {% if for_sale.number == num %}
+                                    <strong>{{ num }}</strong>
+                                {% else %}
+                                    <a class="btn btn-rounded mx-1"  href="?sale_page={{ num }}#property-list">{{ num }}</a>
+                                {% endif %}
+                            {% endfor %}
+                        
+                            {% if for_sale.has_next %}
+                                <a class="btn btn-secondary mx-1"  href="?sale_page={{ for_sale.next_page_number }}#property-list">Next</a>
+                                <a class="btn btn-secondary mx-1"  href="?sale_page={{ for_sale.paginator.num_pages }}#property-list">Last</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="tab-3" class="tab-pane fade show p-0">
+                <div class="row g-4">
+                    {% if for_rent %}
+                        {% for property in for_rent %}
+                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                            <div class="property-item rounded overflow-hidden">
+                                <div class="position-relative overflow-hidden">
+                                    <a href="{% url 'property_detail' property.id %}"><img class="img-fluid w-100 p-3" style="height:45vh;" src="{{ property.main_photo.url }}" alt=""></a>
+                                    <div class="bg-secondary rounded text-white position-absolute start-0 top-0 m-4 py-1 px-3">{{ property.status }}</div>
+                                    <div class="bg-white rounded-top text-secondary position-absolute start-0 bottom-0 mx-4 pt-1 px-3">{{ property.category }}</div>
+                                </div>
+                                <div class="p-4 pb-0">
+                                    <h5 class="text-secondary mb-3">${{ property.asking_price }}</h5>
+                                    <a class="d-block h5 mb-2" href="{% url 'property_detail' property.id %}">{{ property.title }}</a>
+                                    <p><i class="fa fa-map-marker-alt text-secondary me-2"></i>{{ property.location }}</p>
+                                </div>
+                                <div class="d-flex border-top">
+                                    <small class="flex-fill text-center border-end py-2"><i class="fa fa-ruler-combined text-secondary me-2"></i>{{ property.size }}</small>
+                                    <small class="flex-fill text-center border-end py-2"><i class="fa fa-bed text-secondary me-2"></i>{{ property.bedrooms }} Bed</small>
+                                    <small class="flex-fill text-center py-2"><i class="fa fa-bath text-secondary me-2"></i>{{ property.bathrooms }} Bath</small>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p>No properties found in this category.</p>
+                    {% endif %}
+                    
+                    <div class="col-12 text-center">
+                        <div class="pagination">
+                            {% if for_rent.has_previous %}
+                                <a class="btn btn-secondary mx-1" href="?rent_page=1#property-list">First</a>
+                                <a class="btn btn-secondary mx-1"  href="?rent_page={{ for_rent.previous_page_number }}#property-list">Previous</a>
+                            {% endif %}
+                        
+                            {% for num in for_rent.paginator.page_range %}
+                                {% if for_rent.number == num %}
+                                    <strong>{{ num }}</strong>
+                                {% else %}
+                                    <a class="btn btn-rounded mx-1"  href="?rent_page={{ num }}#property-list">{{ num }}</a>
+                                {% endif %}
+                            {% endfor %}
+                        
+                            {% if for_rent.has_next %}
+                                <a class="btn btn-secondary mx-1"  href="?rent_page={{ for_rent.next_page_number }}#property-list">Next</a>
+                                <a class="btn btn-secondary mx-1"  href="?rent_page={{ for_rent.paginator.num_pages }}#property-list">Last</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Property List End -->
+ <!-- Call to Action Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="rounded p-3" style="background-color:rgba(0, 0, 255, .08);">
+            <div class="bg-white rounded p-4" style="border: 1px dashed rgba(0, 142, 185, .3)">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                        <img class="img-fluid rounded w-100" src="{% static 'listings/img/boss.jpg' %}" alt="">
+                    </div>
+                    <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                        <div class="mb-4">
+                            <h1 class="mb-3">Contact With Our Certified Agent</h1>
+                            <p>
+                                <span class="fw-bold text-secondary">Integrity – The Foundation of Trust:</span> 
+                                 We ensure honesty, transparency, and 
+                                 ethical dealings in every transaction. 
+                                 By providing legally verified properties, 
+                                 clear communication, and thorough site 
+                                 inspections, we build customer confidence 
+                                 and long-term trust.
+                             </p>
+                        </div>
+                        <a href="" class="btn btn-secondary py-3 px-4 me-2 mb-3"><i class="fa fa-phone-alt me-2"></i>Make A Call</a>
+                        <a href="{% url 'contact' %}" class="btn btn-dark py-3 px-4 mb-3"><i class="fa fa-calendar-alt me-2"></i>Get Appoinment</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Call to Action End -->
+ <!-- Team Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 700px;">
+            <h1 class="mb-3">Meet Our Realtors</h1>
+            <p>
+                <span class="fw-bold text-secondary">Personalized Real Estate Solutions</span>
+                We tailor our services to meet the 
+                specific needs of business owners, 
+                corporate professionals, and civil 
+                servants. 
+                By offering investment consultations 
+                and hassle-free property 
+                management, we stand out as a real 
+                estate brand that prioritizes 
+                customer success over sales.
+            </p>            
+        </div>
+        <div class="row g-4">
+        {% if realtors %}
+            {% for realtor in realtors %}
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="team-item rounded overflow-hidden">
+                    <div class="position-relative">
+                        <img class="img-fluid" src="{{ realtor.avatar.url }}" alt="">
+                        <div class="position-absolute start-50 top-100 translate-middle d-flex align-items-center">
+                            <a class="btn btn-square mx-1" href="{{ realtor.facebook }}" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-square mx-1" href="{{ realtor.twitter }}" target="_blank"><i class="fab fa-twitter"></i></a>
+                            <a class="btn btn-square mx-1" href="{{ realtor.instagram }}" target="_blank"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="text-center p-4 mt-3">
+                        <h5 class="fw-bold mb-0">{{ realtor.full_name }}</h5>
+                        <small>JC-Homes Realtor</small></br><small>properties: {{ realtor.property_count }}</small>
+                        <hr>
+                        <a class="btn btn-secondary mx-1" href="{% url 'realtor_properties' realtor.id %}">View property listings <span class="">↗️</span></a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}                        
+        </div>
+        {% else %}
+        <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+            <div class="team-item rounded overflow-hidden">
+                <div class="position-relative">                        
+                    <legend class="my-auto bg-light"> Currently: No Verified Realtors Available</legend>
+                </div>                    
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+<!-- Team End -->
+<!-- Testimonial Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h2 class="mb-3">What Our Clients Say About Us!</h2>
+            <p>This section features authentic reviews left voluntarily by some of our clients after successful deals. You can also share your testimony <a href="{% url 'add_testimony' %}">here</a>.</p>
+        </div>
+        <div class="owl-carousel testimonial-carousel wow fadeInUp" data-wow-delay="0.1s">
+            {% if testimonies %}
+            {% for testimony in testimonies %}
+            <div class="testimonial-item rounded p-2" style="background-color:rgba(0, 0, 255, .08); height:35vh;">
+                <div class="bg-white border rounded p-2 h-100">
+                    <p>{{ testimony.testimony|safe }}</p>                    
+                    <div class="d-flex align-items-center mt-2">
+                        <img class="img-fluid flex-shrink-0 rounded" src="{{ testimony.photo.url }}" style="width: 45px; height: 45px;">
+                        <div class="ps-3">
+                            <h6 class="fw-bold mb-1">{{ testimony.client_name }}</h6>
+                            <small>{{ testimony.profession }}</small>&nbsp;||&nbsp;<span><small class="mt-1 text-secondary"><i class="fa fa-clock"></i>&nbsp;{{ testimony.created }}</small></span>                            
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>           
+            {% endfor %}
+            {% else %}
+            <div class="testimonial-item rounded p-3" style="background-color:rgba(0, 0, 255, .08);">
+                <div class="bg-white border rounded p-4">
+                    <p>There are no visible Testimonies yet!</p>
+                    <strong><a class="btn btn-secondary text-white" href="{% url 'add_testimony' %}">Share Yours Now</a></strong>
+                </div>
+            </div>
+            {% endif %}            
+        </div>
+    </div>
+</div>
+<!-- Testimonial End -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const tabs = document.querySelectorAll('a[data-bs-toggle="pill"]');
+        const activeTab = localStorage.getItem('activeTab');
+
+        if (activeTab) {
+            const tab = document.querySelector(`a[href="${activeTab}"]`);
+            if (tab) {
+                new bootstrap.Tab(tab).show();
+            }
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener('shown.bs.tab', function (e) {
+                localStorage.setItem('activeTab', e.target.getAttribute('href'));
+            });
+        });
+    });
+</script>
+
+{% endblock content %}
