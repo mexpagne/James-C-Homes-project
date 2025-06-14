@@ -30,7 +30,7 @@ SITE_ID = 1
 # DOMAIN = 'EXAMPLE.COM'
 SITE_NAME = 'James C.Homes Site'
 
-ALLOWED_HOSTS = ['127.0.0.1', '82f7-102-90-101-55.ngrok-free.app']
+ALLOWED_HOSTS = ['https://james-c-homes-project.onrender.com','127.0.0.1']
 
 
 # Application definition
