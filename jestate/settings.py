@@ -24,13 +24,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-iljf*d35yqf78ve^va#g=w(3@)u9%xaja&hd=-t!(@yt_au+y%'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 SITE_ID = 1
 # DOMAIN = 'EXAMPLE.COM'
 SITE_NAME = 'James C.Homes Site'
 
-ALLOWED_HOSTS = ['127.0.0.1', '82f7-102-90-101-55.ngrok-free.app']
+ALLOWED_HOSTS = ['jameschomes.com.ng', 'www.jameschomes.com.ng', 'jameschomes.pythonanywhere.com','127.0.0.1']
 
 
 # Application definition
